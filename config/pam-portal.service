@@ -1,0 +1,12 @@
+[Unit]
+Description=PAM Portal FastAPI
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/opt/pam-portal
+ExecStart=/opt/pam-portal/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

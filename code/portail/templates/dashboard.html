@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Portail PAM — Tableau de bord</title>
+    <style>
+        body { font-family: sans-serif; background: #1a1a2e; color: #eee; padding: 40px; }
+        h1 { color: #e94560; }
+        .role { color: #888; font-size: 14px; }
+        .card { background: #16213e; padding: 20px; border-radius: 10px; margin-top: 20px; }
+        .target { background: #0f3460; padding: 15px; border-radius: 8px; margin: 10px 0;
+                  display: flex; justify-content: space-between; align-items: center; }
+        .btn { background: #e94560; color: white; padding: 8px 16px; border-radius: 5px;
+               text-decoration: none; font-size: 14px; }
+        .empty { color: #888; font-style: italic; }
+    </style>
+</head>
+<body>
+<h1>Bienvenue, {{ username }}</h1>
+    <p class="role">Rôle : {{ role }} — <a href="/logout" style="color:#e94560;">Déconnexion</a></p>    <div class="card">
+        <h2>Serveurs accessibles</h2>
+        {% if targets %}
+            {% for t in targets %}
+            <div class="target">
+                <span>🐧 {{ t.name }} — {{ t.ip }} ({{ t.protocol|upper }})</span>
+                <a class="btn" href="#">Ouvrir {{ t.protocol|upper }}</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">Aucun serveur accessible avec votre rôle.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
